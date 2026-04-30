@@ -11,92 +11,176 @@
 :root{
   --teal:#2b7a78;
   --teal-dark:#20575a;
+  --pink:#ff6b81;
+  --plum:#8e6b8f;
+  --plum-light:#b28cb3;
   --muted:#6b6f72;
   --card-bg:#ffffff;
-  --bg:#f0f4f8;
+  --bg:#faf5fc;
 }
 
 body{
   font-family: 'Montserrat', Arial, sans-serif;
   margin:0;
-  background:var(--bg);
+  background: linear-gradient(145deg, #f7f0fa 0%, #f2eaf5 100%);
   display:flex;
   min-height:100vh;
 }
 
-/* Sidebar */
+/* Sidebar - teal to plum gradient */
 .sidebar{
   height:100vh;
   width:220px;
-  background:var(--teal);
+  background: linear-gradient(180deg, var(--teal) 0%, var(--plum) 100%);
   color:white;
   display:flex;
   flex-direction:column;
   padding-top:18px;
   position:fixed;
+  border-right: 2px solid var(--plum-light);
 }
-.sidebar h2{ text-align:center; margin:8px 0 10px; font-size:20px; font-weight:700; }
+.sidebar h2{
+  text-align:center;
+  margin:8px 0 10px;
+  font-size:20px;
+  font-weight:700;
+  background: linear-gradient(135deg, #fff, var(--pink));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color:transparent;
+}
 .sidebar p{ text-align:center; margin:6px 8px; font-weight:500; }
 .sidebar a{
-  padding:10px 14px; text-decoration:none; color:white; display:flex; align-items:center;
-  gap:10px; margin:6px; border-radius:8px; font-weight:500;
+  padding:10px 14px;
+  text-decoration:none;
+  color:white;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:6px;
+  border-radius:8px;
+  font-weight:500;
 }
-.sidebar a:hover{ background:var(--teal-dark); }
+.sidebar a:hover{ background:rgba(255,255,255,0.2); }
 
 /* Navbar */
 .navbar{
-  position:fixed; top:0; left:220px; right:0; height:64px;
-  background:var(--teal); display:flex; align-items:center;
-  padding:0 18px; color:white; box-shadow:0 2px 6px rgba(0,0,0,0.12); z-index:100;
+  position:fixed;
+  top:0; left:220px; right:0;
+  height:64px;
+  background: linear-gradient(135deg, var(--teal), var(--plum));
+  display:flex;
+  align-items:center;
+  padding:0 18px;
+  color:white;
+  box-shadow:0 2px 6px rgba(0,0,0,0.12);
+  z-index:100;
 }
 #welcomeMessage { margin-left:auto; margin-right:14px; font-weight:700; font-size:16px; }
 .nav-icon{
-  margin-left:8px; background:transparent; border:none; color:white; font-size:18px;
-  width:44px; height:44px; border-radius:10px; cursor:pointer;
+  margin-left:8px;
+  background:transparent;
+  border:none;
+  color:white;
+  font-size:18px;
+  width:44px;
+  height:44px;
+  border-radius:10px;
+  cursor:pointer;
 }
-.nav-icon:hover{ background:var(--teal-dark); }
+.nav-icon:hover{ background:rgba(255,255,255,0.2); }
 
 /* Main content */
 .main-content{ margin-left:220px; padding:22px; flex:1; margin-top:80px; }
-h1{ color:var(--teal); text-align:center; margin-bottom:25px; }
+h1{
+  color: var(--plum);
+  text-align:center;
+  margin-bottom:25px;
+  font-weight:800;
+}
 
 /* Settings cards */
 .settings-grid{
   display:grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px,1fr));
-  gap:18px;
+  grid-template-columns: repeat(auto-fill, minmax(320px,1fr));
+  gap:20px;
 }
 .settings-card{
-  background:var(--card-bg);
-  padding:20px;
-  border-radius:12px;
-  box-shadow:0 6px 18px rgba(0,0,0,0.06);
+  background:rgba(255,255,255,0.95);
+  padding:22px;
+  border-radius:20px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.06);
   transition: transform 0.2s, box-shadow 0.2s;
+  border: 1px solid rgba(142,107,143,0.15);
 }
 .settings-card:hover{
   transform:translateY(-4px);
-  box-shadow:0 12px 28px rgba(0,0,0,0.12);
+  box-shadow:0 15px 30px rgba(0,0,0,0.12);
+  border-color: var(--pink);
 }
-.settings-card h3{ margin-top:0; color:var(--teal); }
-.settings-card label{ display:block; margin:10px 0 4px; font-weight:500; }
+.settings-card h3{
+  margin-top:0;
+  color: var(--teal-dark);
+  font-weight:700;
+  border-left: 4px solid var(--pink);
+  padding-left: 12px;
+}
+.settings-card label{
+  display:block;
+  margin:12px 0 4px;
+  font-weight:500;
+  color:#333;
+}
 .settings-card input, .settings-card select{
-  width:100%; padding:10px; border-radius:6px; border:1px solid #ccc;
+  width:100%;
+  padding:10px;
+  border-radius:10px;
+  border:1px solid #e0d4e5;
+  background: white;
+  font-family: inherit;
 }
-
-/* Save button */
+.settings-card input:focus, .settings-card select:focus{
+  outline: none;
+  border-color: var(--pink);
+  box-shadow: 0 0 0 2px rgba(255,107,129,0.2);
+}
 button.save-btn{
-  margin-top:15px;
+  margin-top:18px;
   padding:12px 20px;
-  background:var(--teal);
+  background: linear-gradient(135deg, var(--teal), var(--plum));
   color:white;
   border:none;
-  border-radius:8px;
+  border-radius:40px;
   font-size:15px;
+  font-weight:700;
   cursor:pointer;
+  width:100%;
+  transition:0.2s;
 }
-button.save-btn:hover{ background:var(--teal-dark); }
-
-/* Responsive */
+button.save-btn:hover{
+  background: linear-gradient(135deg, var(--teal-dark), #6a4d6b);
+  transform:translateY(-2px);
+}
+.checkbox-group{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:10px 0;
+}
+.checkbox-group input{
+  width:auto;
+  transform:scale(1.2);
+  margin-right:8px;
+}
+.checkbox-group label{
+  margin:0;
+  font-weight:500;
+}
+hr{
+  margin:15px 0;
+  border-color: #f0e6f5;
+}
+/* responsive */
 @media(max-width:1000px){
   .settings-grid{ grid-template-columns:1fr; }
   .navbar{ left:0; }
@@ -107,109 +191,254 @@ button.save-btn:hover{ background:var(--teal-dark); }
 </head>
 <body>
 
+<!-- SIDEBAR -->
 <div class="sidebar">
-  <h2>Conceive Score</h2>
+  <h2>🌸 Conceive Score 🌸</h2>
   <p id="usernameDisplay">Guest</p>
-  
-    <a href="dashboard.html"><span>🏠</span> Dashboard</a>
-    <a href="predict.html"><span>📝</span> Make Prediction</a>
-    <a href="history.html"><span>📜</span> Cycle History</a>
-    <a href="Tips & Guidelines.html"><span>💡</span> Tips & Guides</a>
-    <a href="settings.html"><span>⚙️</span> Settings</a>
-    <a href="coceptionstatus.html"><span>📊</span> Conception Stats</a>
-    <a href="notification.html"><span>🔔</span> Notifications</a>
+  <a href="dashboard.html"><span>🏠</span> <span>Dashboard</span></a>
+  <a href="profile.html"><span>👤</span> <span>Profile</span></a>
+  <a href="predict.html"><span>📝</span> <span>Make Prediction</span></a>
+  <a href="history.html"><span>📜</span> <span>Cycle History</span></a>
+  <a href="Tips & Guidelines.html"><span>💡</span> <span>Tips & Guides</span></a>
+  <a href="settings.html"><span>⚙️</span> <span>Settings</span></a>
+  <a href="conceptionstatus.html"><span>📊</span> <span>Conception Stats</span></a>
+  <a href="notification.html"><span>🔔</span> <span>Notifications</span></a>
 </div>
 
 <div class="navbar">
   <div style="flex:1"></div>
   <div id="welcomeMessage">Welcome to Conceive Score</div>
-  <button class="nav-icon" title="Dashboard" onclick="location.href='dashboard..html'">🏠</button>
+  <button class="nav-icon" title="Dashboard" onclick="location.href='dashboard.html'">🏠</button>
   <button class="nav-icon" title="Predict" onclick="location.href='predict.html'">📝</button>
   <button class="nav-icon" title="History" onclick="location.href='history.html'">📜</button>
 </div>
 
 <div class="main-content">
-  <h1>Settings</h1>
+  <h1>⚙️ Settings & Preferences</h1>
 
   <div class="settings-grid">
-    <!-- Profile Settings -->
+    <!-- Personal Information -->
     <div class="settings-card">
-      <h3>Profile Settings</h3>
+      <h3>👤 Personal Information</h3>
       <label>Full Name</label>
-      <input type="text" id="fullName" placeholder="Enter your name">
-      <label>Email</label>
-      <input type="email" id="email" placeholder="Enter your email">
-      <label>Password</label>
-      <input type="password" id="password" placeholder="Enter new password">
-      <button class="save-btn" onclick="saveProfile()">Save Profile</button>
+      <input type="text" id="fullName" placeholder="Your name">
+      <label>Email Address</label>
+      <input type="email" id="email" placeholder="for recovery & notifications">
+      <label>Phone (for SMS)</label>
+      <input type="tel" id="phone" placeholder="+1234567890">
+      <button class="save-btn" onclick="savePersonal()">Save Personal Info</button>
     </div>
 
-    <!-- Notification Settings -->
+    <!-- Cycle & Fertility Settings (meaningful) -->
     <div class="settings-card">
-      <h3>Notification Preferences</h3>
-      <label><input type="checkbox" id="notifEmail"> Email Notifications</label>
-      <label><input type="checkbox" id="notifSMS"> SMS Notifications</label>
-      <label><input type="checkbox" id="notifPush"> Push Notifications</label>
-      <button class="save-btn" onclick="saveNotifications()">Save Notifications</button>
-    </div>
-
-    <!-- Account Settings -->
-    <div class="settings-card">
-      <h3>Account Settings</h3>
-      <label>Time Zone</label>
-      <select id="timeZone">
-        <option value="Africa/Kampala">Africa/Kampala</option>
-        <option value="UTC">UTC</option>
-        <option value="America/New_York">America/New_York</option>
-        <option value="Europe/London">Europe/London</option>
+      <h3>🔄 Cycle & Fertility</h3>
+      <label>Default Cycle Length (days)</label>
+      <select id="defaultCycleLength">
+        <option value="26">26 days</option>
+        <option value="28" selected>28 days</option>
+        <option value="30">30 days</option>
+        <option value="32">32 days</option>
+        <option value="custom">Custom</option>
       </select>
+      <label>Default Luteal Phase (days)</label>
+      <select id="defaultLuteal">
+        <option value="12">12 days</option>
+        <option value="14" selected>14 days</option>
+        <option value="16">16 days</option>
+      </select>
+      <label>Remind me before fertile window</label>
+      <div class="checkbox-group">
+        <input type="checkbox" id="fertileReminder"> <label>Yes, 2 days in advance</label>
+      </div>
+      <button class="save-btn" onclick="saveCycleSettings()">Save Cycle Settings</button>
+    </div>
+
+    <!-- Notifications & Alerts -->
+    <div class="settings-card">
+      <h3>🔔 Notifications & Alerts</h3>
+      <div class="checkbox-group">
+        <input type="checkbox" id="notifEmail"> <label>📧 Email reminders</label>
+      </div>
+      <div class="checkbox-group">
+        <input type="checkbox" id="notifSMS"> <label>📱 SMS alerts</label>
+      </div>
+      <div class="checkbox-group">
+        <input type="checkbox" id="notifPush"> <label>🔔 Browser push notifications</label>
+      </div>
+      <div class="checkbox-group">
+        <input type="checkbox" id="periodReminder"> <label>🩸 Period tracking reminder</label>
+      </div>
+      <hr>
+      <label>Preferred reminder time</label>
+      <select id="reminderTime">
+        <option value="09:00">09:00 AM</option>
+        <option value="12:00">12:00 PM</option>
+        <option value="18:00" selected>06:00 PM</option>
+        <option value="20:00">08:00 PM</option>
+      </select>
+      <button class="save-btn" onclick="saveNotificationSettings()">Save Notifications</button>
+    </div>
+
+    <!-- Data & Privacy -->
+    <div class="settings-card">
+      <h3>🔐 Data & Privacy</h3>
+      <div class="checkbox-group">
+        <input type="checkbox" id="shareAnonymous"> <label>Share anonymous data to improve AI predictions</label>
+      </div>
+      <div class="checkbox-group">
+        <input type="checkbox" id="autoBackup"> <label>Auto‑backup my data (local storage)</label>
+      </div>
       <label>Language</label>
       <select id="language">
         <option value="en">English</option>
-        <option value="fr">French</option>
-        <option value="es">Spanish</option>
+        <option value="fr">Français</option>
+        <option value="es">Español</option>
       </select>
-      <button class="save-btn" onclick="saveAccount()">Save Account</button>
+      <label>Time Zone</label>
+      <select id="timeZone">
+        <option value="Africa/Kampala">Africa/Kampala (EAT)</option>
+        <option value="UTC">UTC</option>
+        <option value="America/New_York">America/NewYork (EST)</option>
+        <option value="Europe/London">Europe/London (GMT)</option>
+      </select>
+      <button class="save-btn" onclick="savePrivacySettings()">Save Privacy & Data</button>
+    </div>
+
+    <!-- Appearance -->
+    <div class="settings-card">
+      <h3>🎨 Appearance</h3>
+      <label>Theme</label>
+      <select id="theme">
+        <option value="light">Light (default)</option>
+        <option value="dark">Dark</option>
+        <option value="auto">Auto (follow system)</option>
+      </select>
+      <label>Accent color</label>
+      <select id="accentColor">
+        <option value="teal">Teal & Plum (default)</option>
+        <option value="pink">Pink & Lavender</option>
+        <option value="coral">Coral & Peach</option>
+      </select>
+      <button class="save-btn" onclick="saveAppearance()">Save Appearance</button>
+    </div>
+
+    <!-- Danger Zone (Reset) -->
+    <div class="settings-card">
+      <h3>⚠️ Danger Zone</h3>
+      <p style="font-size:13px; color:var(--muted);">Delete all your prediction history and profile data. This action is irreversible.</p>
+      <button class="save-btn" onclick="resetAllData()" style="background:#ff6b81; background:linear-gradient(135deg,#ff6b81,#b24c6d);">Reset All Data</button>
     </div>
   </div>
 </div>
 
 <script>
-// Load username
-const name = localStorage.getItem('patient_name') || 'Guest';
-document.getElementById('usernameDisplay').textContent = name;
-document.getElementById('welcomeMessage').textContent = `Welcome ${name} — Conceive Score`;
+// Helper to load saved settings from localStorage
+function loadAllSettings(){
+  // Personal
+  const personal = JSON.parse(localStorage.getItem('personalSettings') || '{}');
+  document.getElementById('fullName').value = personal.fullName || '';
+  document.getElementById('email').value = personal.email || '';
+  document.getElementById('phone').value = personal.phone || '';
 
-// Example save functions
-function saveProfile(){
-  const profile = {
-    name: document.getElementById('fullName').value,
-    email: document.getElementById('email').value,
-    password: document.getElementById('password').value
-  };
-  localStorage.setItem('profile', JSON.stringify(profile));
-  alert('Profile saved successfully!');
+  // Cycle settings
+  const cycle = JSON.parse(localStorage.getItem('cycleSettings') || '{}');
+  if(cycle.defaultCycleLength) document.getElementById('defaultCycleLength').value = cycle.defaultCycleLength;
+  if(cycle.defaultLuteal) document.getElementById('defaultLuteal').value = cycle.defaultLuteal;
+  document.getElementById('fertileReminder').checked = cycle.fertileReminder || false;
+
+  // Notifications
+  const notif = JSON.parse(localStorage.getItem('notificationSettings') || '{}');
+  document.getElementById('notifEmail').checked = notif.email || false;
+  document.getElementById('notifSMS').checked = notif.sms || false;
+  document.getElementById('notifPush').checked = notif.push || false;
+  document.getElementById('periodReminder').checked = notif.periodReminder || false;
+  if(notif.reminderTime) document.getElementById('reminderTime').value = notif.reminderTime;
+
+  // Privacy
+  const privacy = JSON.parse(localStorage.getItem('privacySettings') || '{}');
+  document.getElementById('shareAnonymous').checked = privacy.shareAnonymous || false;
+  document.getElementById('autoBackup').checked = privacy.autoBackup || false;
+  if(privacy.language) document.getElementById('language').value = privacy.language;
+  if(privacy.timeZone) document.getElementById('timeZone').value = privacy.timeZone;
+
+  // Appearance
+  const appearance = JSON.parse(localStorage.getItem('appearanceSettings') || '{}');
+  if(appearance.theme) document.getElementById('theme').value = appearance.theme;
+  if(appearance.accentColor) document.getElementById('accentColor').value = appearance.accentColor;
 }
 
-function saveNotifications(){
-  const notifications = {
+// Save functions
+function savePersonal(){
+  const personal = {
+    fullName: document.getElementById('fullName').value,
+    email: document.getElementById('email').value,
+    phone: document.getElementById('phone').value
+  };
+  localStorage.setItem('personalSettings', JSON.stringify(personal));
+  // Also update sidebar name if changed
+  if(personal.fullName) localStorage.setItem('patient_name', personal.fullName);
+  document.getElementById('usernameDisplay').textContent = personal.fullName || localStorage.getItem('patient_name') || 'Guest';
+  document.getElementById('welcomeMessage').textContent = `Welcome ${personal.fullName || 'Guest'} — Conceive Score`;
+  alert('Personal information saved!');
+}
+
+function saveCycleSettings(){
+  const cycle = {
+    defaultCycleLength: document.getElementById('defaultCycleLength').value,
+    defaultLuteal: document.getElementById('defaultLuteal').value,
+    fertileReminder: document.getElementById('fertileReminder').checked
+  };
+  localStorage.setItem('cycleSettings', JSON.stringify(cycle));
+  alert('Cycle preferences saved!');
+}
+
+function saveNotificationSettings(){
+  const notif = {
     email: document.getElementById('notifEmail').checked,
     sms: document.getElementById('notifSMS').checked,
-    push: document.getElementById('notifPush').checked
+    push: document.getElementById('notifPush').checked,
+    periodReminder: document.getElementById('periodReminder').checked,
+    reminderTime: document.getElementById('reminderTime').value
   };
-  localStorage.setItem('notifications', JSON.stringify(notifications));
-  alert('Notification preferences saved!');
+  localStorage.setItem('notificationSettings', JSON.stringify(notif));
+  alert('Notification settings saved!');
 }
 
-function saveAccount(){
-  const account = {
-    timezone: document.getElementById('timeZone').value,
-    language: document.getElementById('language').value
+function savePrivacySettings(){
+  const privacy = {
+    shareAnonymous: document.getElementById('shareAnonymous').checked,
+    autoBackup: document.getElementById('autoBackup').checked,
+    language: document.getElementById('language').value,
+    timeZone: document.getElementById('timeZone').value
   };
-  localStorage.setItem('account', JSON.stringify(account));
-  alert('Account settings saved!');
+  localStorage.setItem('privacySettings', JSON.stringify(privacy));
+  alert('Privacy & data settings saved!');
 }
+
+function saveAppearance(){
+  const appearance = {
+    theme: document.getElementById('theme').value,
+    accentColor: document.getElementById('accentColor').value
+  };
+  localStorage.setItem('appearanceSettings', JSON.stringify(appearance));
+  alert('Appearance saved. Refresh to apply theme (dark mode coming soon).');
+}
+
+function resetAllData(){
+  if(confirm('WARNING: This will delete ALL your predictions, profile, and settings. This cannot be undone. Continue?')){
+    localStorage.clear();
+    alert('All data has been reset. The page will now reload.');
+    window.location.reload();
+  }
+}
+
+// Load user name from patient_name
+const userName = localStorage.getItem('patient_name') || 'Guest';
+document.getElementById('usernameDisplay').textContent = userName;
+document.getElementById('welcomeMessage').textContent = `Welcome ${userName} — Conceive Score`;
+
+// Load all settings on page load
+loadAllSettings();
 </script>
-
 </body>
 </html>

@@ -4,120 +4,268 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Conceive Score - Result</title>
-<style>
-body { font-family: Arial, sans-serif; margin:0; background:#f0f4f8; display:flex; min-height:100vh; }
 
-/* Sidebar */
-.sidebar {
-  height: 100vh;
+<style>
+:root{
+  --teal:#2b7a78;
+  --teal-dark:#20575a;
+  --bg:#f0f4f8;
+}
+
+body{
+  font-family: Arial, sans-serif;
+  margin:0;
+  background:var(--bg);
+  display:flex;
+  min-height:100vh;
+}
+
+/* SAME SIDEBAR STYLE AS PREDICT PAGE */
+.sidebar{
+  height:100vh;
   width:220px;
-  background:#2b7a78;
+  background:var(--teal);
   color:white;
   display:flex;
   flex-direction:column;
-  padding-top:20px;
+  padding-top:18px;
   position:fixed;
 }
-.sidebar h2 { text-align:center; margin-bottom:20px; font-size:20px; }
-.sidebar p { text-align:center; margin-bottom:20px; }
-.sidebar a { padding:12px 20px; text-decoration:none; color:white; display:block; margin:5px 0; border-radius:5px; }
-.sidebar a:hover { background:#20575a; }
 
-/* Top navbar */
-.navbar {
-  position:fixed;
-  top:0; left:220px; right:0;
-  height:60px;
-  background:#2b7a78;
-  display:flex;
-  justify-content:flex-end;
-  align-items:center;
-  padding:0 20px;
+.sidebar h2{
+  text-align:center;
+  margin:8px 0 10px;
+  font-size:20px;
+  font-weight:700;
+}
+
+.sidebar p{
+  text-align:center;
+  margin:6px 8px;
+}
+
+.sidebar a{
+  padding:10px 14px;
+  text-decoration:none;
   color:white;
-  box-shadow:0 2px 5px rgba(0,0,0,0.2);
-  z-index:100;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:6px;
+  border-radius:8px;
 }
-.navbar button { margin-left:15px; padding:8px 14px; background:#20575a; color:white; border:none; border-radius:5px; cursor:pointer; }
-.navbar button:hover { background:#18625f; }
 
-/* Main content */
-.main-content { margin-left:220px; padding:20px; flex:1; margin-top:70px; text-align:center; }
-.card { background:white; padding:30px; border-radius:15px; box-shadow:0 4px 12px rgba(0,0,0,0.1); max-width:500px; margin:auto; }
-.result-value { font-size:2em; font-weight:bold; color:#20575a; margin-top:10px; }
-.advice { margin-top:20px; text-align:left; }
-.advice h3 { color:#2b7a78; }
-button.submit-btn { margin-top:20px; padding:12px 25px; background-color:#2b7a78; color:white; border:none; border-radius:8px; cursor:pointer; }
-button.submit-btn:hover { background-color:#20575a; }
+.sidebar a:hover{
+  background:var(--teal-dark);
+}
 
-/* Simple graph placeholder */
-.graph { margin-top:20px; background:#e0f0f5; height:150px; border-radius:10px; display:flex; justify-content:center; align-items:center; color:#20575a; font-weight:bold; }
+/* MAIN */
+.main-content{
+  margin-left:220px;
+  padding:25px;
+  width:100%;
+  margin-top:10px;
+}
+
+/* CARD */
+.card{
+  max-width:700px;
+  margin:auto;
+  background:white;
+  border-radius:16px;
+  padding:30px;
+  box-shadow:0 6px 20px rgba(0,0,0,0.1);
+  text-align:center;
+}
+
+/* BIG RESULT */
+.result{
+  font-size:3em;
+  font-weight:800;
+  margin:15px 0;
+  color:#20575a;
+}
+
+/* FUN BADGE */
+.badge{
+  display:inline-block;
+  padding:8px 16px;
+  border-radius:20px;
+  font-weight:bold;
+  margin-bottom:10px;
+}
+
+/* ADVICE BOX */
+.advice{
+  text-align:left;
+  margin-top:25px;
+  background:#f7fbfc;
+  padding:20px;
+  border-radius:12px;
+}
+
+.advice h3{
+  color:var(--teal);
+}
+
+.advice li{
+  margin-bottom:10px;
+  line-height:1.5;
+}
+
+/* FUN SECTION */
+.fun-box{
+  margin-top:20px;
+  padding:15px;
+  border-radius:12px;
+  background:#e0f2f1;
+  color:#20575a;
+  font-weight:600;
+}
 </style>
 </head>
+
 <body>
 
+
+<!-- SIDEBAR -->
 <div class="sidebar">
-  <h2>Conceive Score</h2>
+  <h2>✨ Conceive Score ✨</h2>
   <p id="usernameDisplay">Guest</p>
- <a href="dashboard.html"><span>🏠</span> Dashboard</a>
- <a href="profile.html"><span>👤</span> Profile</a>
-    <a href="predict.html"><span>📝</span> Make Prediction</a>
-    <a href="history.html"><span>📜</span> Cycle History</a>
-    <a href="Tips & Guidelines.html"><span>💡</span> Tips & Guides</a>
-    <a href="settings.html"><span>⚙️</span> Settings</a>
-    <a href="coceptionstatus.html"><span>📊</span> Conception Stats</a>
-    <a href="notification.html"><span>🔔</span> Notifications</a>
+  <a href="dashboard.html"><span>🏠</span> <span>Dashboard</span></a>
+  <a href="profile.html"><span>👤</span> <span>Profile</span></a>
+  <a href="predict.html"><span>📝</span> <span>Make Prediction</span></a>
+  <a href="history.html"><span>📜</span> <span>Cycle History</span></a>
+  <a href="Tips & Guidelines.html"><span>💡</span> <span>Tips & Guides</span></a>
+  <a href="settings.html"><span>⚙️</span> <span>Settings</span></a>
+  <a href="conceptionstatus.html"><span>📊</span> <span>Conception Stats</span></a>
 </div>
 
-<div class="navbar">
-  <span id="welcomeMessage">Welcome to Conceive Score</span>
-  <button onclick="window.location.href='dashboard.html'">Dashboard</button>
-  <button onclick="window.location.href='predict.html'">Predict</button>
-  <button onclick="window.location.href='history.html'">History</button>
-</div>
-
+<!-- MAIN -->
 <div class="main-content">
-  <div class="card">
-    <h2>Conception Probability</h2>
-    <p class="result-value" id="resultValue">Loading...</p>
 
-    <div class="advice" id="adviceSection">
-      <h3>Advice to Improve Chances:</h3>
-      <ul id="adviceList"></ul>
-    </div>
+<div class="card">
 
-    <div class="graph">YOUR CHANCES ARE QUITE HIGH!!
-      IF GOAL IS CONCEPTION: MAINTAIN A HEALTHY LIFESTYLE.
-      IF NOT: USE EFFECTIVE BIRTH CONTROL METHOD! 
-    </div>
+<h2 id="greeting">Your Fertility Snapshot</h2>
 
-    <button class="submit-btn" onclick="window.location.href='predict.html'">Back to Predict</button>
-  </div>
+<div id="resultValue" class="result">--%</div>
+
+<div id="badge" class="badge"></div>
+
+<div id="funBox" class="fun-box"></div>
+
+<div class="advice">
+  <h3>💡 Your Personalized Insights</h3>
+  <ul id="adviceList"></ul>
+</div>
+
+</div>
+
 </div>
 
 <script>
-const storedData = localStorage.getItem('last_prediction');
-const name = localStorage.getItem('patient_name') || 'Guest';
+const stored = JSON.parse(localStorage.getItem('last_prediction'));
+const name = localStorage.getItem('patient_name') || "Guest";
+
 document.getElementById('usernameDisplay').textContent = name;
-document.getElementById('welcomeMessage').textContent = `Welcome ${name} to Conceive Score`;
+document.getElementById('greeting').textContent = `Hey ${name}, here is your fertility snapshot 👇`;
 
-if(storedData){
-  const result = JSON.parse(storedData);
-  const prob = result.probability ? (result.probability*100).toFixed(2)+'%' : 'No result found';
-  document.getElementById('resultValue').textContent = prob;
-
-  // Example advice logic
-  const advice = [];
-  if(result.AGE && result.AGE>35) advice.push("Consider consulting a fertility specialist for age-related guidance.");
-  if(result.BMI && (result.BMI<18.5 || result.BMI>25)) advice.push("Maintain a healthy BMI for optimal fertility.");
-  if(result.Workout_Type==0) advice.push("Incorporate light to moderate physical activity.");
-  if(result.diet_type==0) advice.push("Adopt a balanced diet rich in vitamins and minerals.");
-
-  const adviceList = document.getElementById('adviceList');
-  advice.forEach(a => {
-    const li = document.createElement('li'); li.textContent = a; adviceList.appendChild(li);
-  });
+if(!stored){
+  document.getElementById('resultValue').textContent = "No data found";
 } else {
-  document.getElementById('resultValue').textContent = 'No prediction data found.';
+
+  const input = stored.input || {};
+  const prob = stored.probability || 0;
+  const percent = (prob * 100).toFixed(1);
+
+  document.getElementById('resultValue').textContent = percent + "%";
+
+  const badge = document.getElementById('badge');
+  const funBox = document.getElementById('funBox');
+
+  // ----------------------
+  // FUN PERSONALITY MESSAGE
+  // ----------------------
+  if(prob >= 0.7){
+    badge.textContent = "🌿 Strong Fertility Window";
+    badge.style.background = "#d0f5d8";
+    badge.style.color = "#1b5e20";
+
+    funBox.textContent = "✨ Your body is in a very supportive state for conception right now!";
+  }
+  else if(prob >= 0.4){
+    badge.textContent = "🌸 Moderate Fertility Zone";
+    badge.style.background = "#fff3cd";
+    badge.style.color = "#7a5b00";
+
+    funBox.textContent = "💛 You're close! A few small lifestyle tweaks could boost your chances.";
+  }
+  else{
+    badge.textContent = "🌙 Low Fertility Window";
+    badge.style.background = "#ffe0e0";
+    badge.style.color = "#8b0000";
+
+    funBox.textContent = "🌱 Don’t worry — cycles change. Small improvements can make a big difference.";
+  }
+
+  // ----------------------
+  // PERSONALIZED ADVICE
+  // ----------------------
+  const advice = [];
+
+  // AGE
+  if(input.AGE >= 35){
+    advice.push("🧠 Age factor: consider tracking ovulation more closely for better timing.");
+  } else if(input.AGE <= 22){
+    advice.push("🌱 You are in a naturally strong fertility age range.");
+  }
+
+  // BMI
+  if(input.BMI < 18.5){
+    advice.push("⚠️ Low BMI may affect ovulation — try nutrient-rich meals.");
+  } else if(input.BMI > 25){
+    advice.push("⚠️ Higher BMI can affect hormones — light exercise can help.");
+  } else {
+    advice.push("✅ BMI looks balanced — great for fertility.");
+  }
+
+  // ACTIVITY
+  if(input.Workout_Type == 0){
+    advice.push("🚶 Try gentle movement like walking or stretching.");
+  } else {
+    advice.push("💪 Good activity level — consistency is key.");
+  }
+
+  // DIET
+  if(input.diet_type == 0){
+    advice.push("🥗 Add more fruits, vegetables, and protein.");
+  } else {
+    advice.push("🍎 Your diet is supporting your reproductive health.");
+  }
+
+  // HORMONES
+  if(input.Progesterone < 1){
+    advice.push("🧬 Low progesterone may affect implantation.");
+  }
+
+  if(input.LH > 10){
+    advice.push("🔄 LH levels suggest possible ovulation fluctuation.");
+  }
+
+  if(input.FSH > 10){
+    advice.push("🧪 FSH may indicate reduced ovarian reserve — consider monitoring.");
+  }
+
+  if(input.any_disease == 1){
+    advice.push("🏥 Health condition detected — consider medical follow-up.");
+  }
+
+  const list = document.getElementById('adviceList');
+  advice.forEach(a=>{
+    const li = document.createElement('li');
+    li.textContent = a;
+    list.appendChild(li);
+  });
 }
 </script>
 

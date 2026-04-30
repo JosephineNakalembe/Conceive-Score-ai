@@ -1,111 +1,166 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Conceive Score - Login / Signup</title>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Conceive Score - Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+
 <style>
-body { font-family: Arial, sans-serif; margin:0; background:#f0f4f8; display:flex; min-height:100vh; }
-
-/* Sidebar */
-.sidebar {
-  height: 100vh;
-  width:220px;
-  background:#2b7a78;
-  color:white;
-  display:flex;
-  flex-direction:column;
-  padding-top:20px;
-  position:fixed;
+:root {
+  --teal:#2b7a78;
+  --teal-dark:#20575a;
+  --pink:#ff6b81;
+  --plum:#8e6b8f;
+  --plum-light:#b28cb3;
+  --muted:#6b6f72;
+  --bg:#faf5fc;
+  --white:#ffffff;
 }
-.sidebar h2 { text-align:center; margin-bottom:20px; font-size:20px; }
-.sidebar p { text-align:center; margin-bottom:20px; }
-.sidebar a { padding:12px 20px; text-decoration:none; color:white; display:block; margin:5px 0; border-radius:5px; }
-.sidebar a:hover { background:#20575a; }
 
-/* Top navbar */
-.navbar {
-  position:fixed;
-  top:0; left:220px; right:0;
-  height:60px;
-  background:#2b7a78;
+body{
+  margin:0;
+  font-family:'Montserrat', Arial, sans-serif;
+  background: linear-gradient(145deg, #f7f0fa 0%, #f2eaf5 100%);
   display:flex;
-  justify-content:flex-end;
+  justify-content:center;
   align-items:center;
-  padding:0 20px;
-  color:white;
-  box-shadow:0 2px 5px rgba(0,0,0,0.2);
-  z-index:100;
+  height:100vh;
 }
-.navbar button { margin-left:15px; padding:8px 14px; background:#20575a; color:white; border:none; border-radius:5px; cursor:pointer; }
-.navbar button:hover { background:#18625f; }
 
-/* Main content */
-.main-content { margin-left:220px; padding:20px; flex:1; margin-top:70px; }
-form { max-width:400px; margin:auto; background:white; padding:25px; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,0.1); display:flex; flex-direction:column; }
-label { margin-top:15px; font-weight:bold; }
-input { padding:10px; margin-top:5px; border-radius:5px; border:1px solid #ccc; }
-button.submit-btn { margin-top:20px; padding:12px; background:#2b7a78; color:white; border:none; border-radius:8px; cursor:pointer; }
-button.submit-btn:hover { background:#20575a; }
+.login-container{
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(2px);
+  padding:40px 30px;
+  border-radius:28px;
+  box-shadow:0 15px 35px rgba(0,0,0,0.1);
+  width:100%;
+  max-width:400px;
+  border: 1px solid rgba(142,107,143,0.2);
+  transition: transform 0.3s;
+}
+.login-container:hover {
+  transform: translateY(-5px);
+}
+
+.login-container h2{
+  text-align:center;
+  background: linear-gradient(135deg, var(--teal), var(--plum));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom:24px;
+  font-size:28px;
+  font-weight:800;
+}
+
+.login-container label{
+  display:block;
+  margin-bottom:6px;
+  font-weight:500;
+  color: var(--plum);
+}
+
+.login-container input{
+  width:100%;
+  padding:12px 14px;
+  margin-bottom:16px;
+  border-radius:16px;
+  border:1px solid #e0d4e5;
+  font-size:14px;
+  font-family: inherit;
+  box-sizing:border-box;
+  transition:0.2s;
+}
+
+.login-container input:focus{
+  outline:none;
+  border-color: var(--pink);
+  box-shadow:0 0 0 3px rgba(255,107,129,0.2);
+}
+
+.login-container button{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:40px;
+  background: linear-gradient(135deg, var(--teal), var(--plum));
+  color:white;
+  font-weight:700;
+  cursor:pointer;
+  font-size:16px;
+  transition:0.2s;
+}
+
+.login-container button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 18px rgba(0,0,0,0.15);
+  background: linear-gradient(135deg, var(--teal-dark), #6a4d6b);
+}
+
+.signup-link{
+  text-align:center;
+  margin-top:20px;
+  font-size:14px;
+  color: var(--muted);
+}
+
+.signup-link a{
+  color: var(--pink);
+  text-decoration:none;
+  font-weight:600;
+}
+
+.signup-link a:hover{
+  text-decoration:underline;
+  color: var(--plum);
+}
 </style>
 </head>
 <body>
 
-<div class="sidebar">
-  <h2>Conceive Score</h2>
-  <p id="usernameDisplay">Guest</p>
-    <a href="dashboard.html"><span>🏠</span> Dashboard</a>
-    <a href    ="predict.html"><span>📝</span> Make Prediction</a>
-    <a href="history.html"><span>📜</span> Cycle History</a>
-    <a href="Tips & Guidelines.html"><span>💡</span> Tips & Guides</a>
-    <a href="settings.html"><span>⚙️</span> Settings</a>
-    <a href="coceptionstatus.html"><span>📊</span> Conception Stats</a>
-    <a href="notification.html"><span>🔔</span> Notifications</a>
-</div>
-
-<div class="navbar">
-  <span id="welcomeMessage">Welcome to Conceive Score</span>
-  <button onclick="window.location.href='dashboard.html'">Dashboard</button>
-  <button onclick="window.location.href='predict.html'">Predict</button>
-  <button onclick="window.location.href='history.html'">History</button>
-</div>
-
-<div class="main-content">
-  <h1>Login / Signup</h1>
+<div class="login-container">
+  <h2>🌸 Log In 🌸</h2>
   <form id="loginForm">
-    <label>Name:</label>
-    <input type="text" name="name" placeholder="Enter your full name" required>
-    <label>Upload Profile Picture:</label>
-    <input type="file" accept="image/*" onchange="previewImage(event)">
-    <img id="profilePic" src="https://via.placeholder.com/100" style="margin-top:10px;width:100px;height:100px;border-radius:50%;object-fit:cover;">
-    <button type="submit" class="submit-btn">Login / Signup</button>
+    <label for="email">Email</label>
+    <input type="email" id="email" required placeholder="Enter your email">
+    
+    <label for="password">Password</label>
+    <input type="password" id="password" required placeholder="Enter your password">
+    
+    <button type="submit">Log In</button>
   </form>
+  <div class="signup-link">
+    Don't have an account? <a href="signup.html">Sign up</a>
+  </div>
 </div>
 
 <script>
-// Preview profile image
-function previewImage(event){
-  const reader = new FileReader();
-  reader.onload = function(){
-    document.getElementById('profilePic').src = reader.result;
-  };
-  reader.readAsDataURL(event.target.files[0]);
-}
-
-// Login / Signup logic
-document.getElementById('loginForm').addEventListener('submit', (e)=>{
+document.getElementById('loginForm').addEventListener('submit', function(e){
   e.preventDefault();
-  const name = e.target.name.value;
 
-  // Generate patient ID if not exists
-  let patientID = localStorage.getItem('patient_id');
-  if(!patientID){
-    patientID = 'P001'; // for simplicity; in real app, increment
-    localStorage.setItem('patient_id', patientID);
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+
+  if(!email || !password){
+    alert('Please fill in both email and password.');
+    return;
   }
-  localStorage.setItem('patient_name', name);
-  alert(`Welcome ${name}! Your Patient ID: ${patientID}`);
-  window.location.href='predict.html';
+
+  const users = JSON.parse(localStorage.getItem('conceive_users') || '[]');
+  const user = users.find(u => u.email === email && u.password === password);
+
+  if(user){
+    // Login successful
+    localStorage.setItem('patient_name', user.name);
+    localStorage.setItem('patient_email', user.email);
+    localStorage.setItem('patient_id', user.patientId);
+    alert(`Welcome back ${user.name}!`);
+    window.location.href = 'dashboard.html';
+  } else {
+    alert('Invalid email or password. Please try again or sign up.');
+  }
 });
 </script>
 

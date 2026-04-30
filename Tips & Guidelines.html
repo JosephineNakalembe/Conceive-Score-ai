@@ -12,53 +12,92 @@
 :root{
   --teal:#2b7a78;
   --teal-dark:#20575a;
+  --pink:#ff6b81;
+  --plum:#8e6b8f;
+  --plum-light:#b28cb3;
   --muted:#6b6f72;
   --card-bg:#ffffff;
-  --bg:#f0f4f8;
+  --bg:#faf5fc;
 }
 body{
   font-family: 'Montserrat', Arial, sans-serif;
   margin:0;
-  background:var(--bg);
+  background: linear-gradient(145deg, #f7f0fa 0%, #f2eaf5 100%);
   display:flex;
   min-height:100vh;
 }
 
-/* Sidebar */
+/* Sidebar - teal to plum gradient */
 .sidebar{
   height:100vh;
   width:220px;
-  background:var(--teal);
+  background: linear-gradient(180deg, var(--teal) 0%, var(--plum) 100%);
   color:white;
   display:flex;
   flex-direction:column;
   padding-top:18px;
   position:fixed;
+  border-right: 2px solid var(--plum-light);
 }
-.sidebar h2{ text-align:center; margin:8px 0 10px; font-size:20px; font-weight:700; }
+.sidebar h2{
+  text-align:center;
+  margin:8px 0 10px;
+  font-size:20px;
+  font-weight:700;
+  background: linear-gradient(135deg, #fff, var(--pink));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color:transparent;
+}
 .sidebar p{ text-align:center; margin:6px 8px; font-weight:500; }
 .sidebar a{
-  padding:10px 14px; text-decoration:none; color:white; display:flex; align-items:center;
-  gap:10px; margin:6px; border-radius:8px; font-weight:500;
+  padding:10px 14px;
+  text-decoration:none;
+  color:white;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:6px;
+  border-radius:8px;
+  font-weight:500;
 }
-.sidebar a:hover{ background:var(--teal-dark); }
+.sidebar a:hover{ background:rgba(255,255,255,0.2); }
 
-/* Top navbar */
+/* Top navbar - teal/plum gradient */
 .navbar{
-  position:fixed; top:0; left:220px; right:0; height:64px;
-  background:var(--teal); display:flex; align-items:center;
-  padding:0 18px; color:white; box-shadow:0 2px 6px rgba(0,0,0,0.12); z-index:100;
+  position:fixed;
+  top:0; left:220px; right:0;
+  height:64px;
+  background: linear-gradient(135deg, var(--teal), var(--plum));
+  display:flex;
+  align-items:center;
+  padding:0 18px;
+  color:white;
+  box-shadow:0 2px 6px rgba(0,0,0,0.12);
+  z-index:100;
 }
 #welcomeMessage { margin-left:auto; margin-right:14px; font-weight:700; font-size:16px; }
 .nav-icon{
-  margin-left:8px; background:transparent; border:none; color:white; font-size:18px;
-  width:44px; height:44px; border-radius:10px; cursor:pointer;
+  margin-left:8px;
+  background:transparent;
+  border:none;
+  color:white;
+  font-size:18px;
+  width:44px;
+  height:44px;
+  border-radius:10px;
+  cursor:pointer;
 }
-.nav-icon:hover{ background:var(--teal-dark); }
+.nav-icon:hover{ background:rgba(255,255,255,0.2); }
 
 /* Main content */
 .main-content{ margin-left:220px; padding:22px; flex:1; margin-top:80px; }
-h1{ color:var(--teal); text-align:center; margin-bottom:25px; }
+h1{
+  color: var(--plum);
+  text-align:center;
+  margin-bottom:25px;
+  font-weight:800;
+}
 
 /* Tips cards */
 .tips-grid{
@@ -72,12 +111,14 @@ h1{ color:var(--teal); text-align:center; margin-bottom:25px; }
   border-radius:12px;
   box-shadow:0 6px 18px rgba(0,0,0,0.06);
   transition:transform 0.2s, box-shadow 0.2s;
+  border: 1px solid rgba(142,107,143,0.2);
 }
 .tip-card:hover{
   transform:translateY(-4px);
   box-shadow:0 12px 28px rgba(0,0,0,0.12);
+  border-color: var(--pink);
 }
-.tip-card h3{ margin-top:0; color:var(--teal); }
+.tip-card h3{ margin-top:0; color: var(--teal-dark); font-weight:700; }
 .tip-card p{ color:var(--muted); line-height:1.5; }
 
 /* responsive */
@@ -90,16 +131,17 @@ h1{ color:var(--teal); text-align:center; margin-bottom:25px; }
 </head>
 <body>
 
+<!-- SIDEBAR -->
 <div class="sidebar">
-  <h2>Conceive Score</h2>
+  <h2>✨ Conceive Score ✨</h2>
   <p id="usernameDisplay">Guest</p>
-  <a href="dashboard.html"><span>🏠</span> Dashboard</a>
-    <a href="predict.html"><span>📝</span> Make Prediction</a>
-    <a href="history.html"><span>📜</span> Cycle History</a>
-    <a href="Tips & Guidelines.html"><span>💡</span> Tips & Guides</a>
-    <a href="settings.html"><span>⚙️</span> Settings</a>
-    <a href="coceptionstatus.html"><span>📊</span> Conception Stats</a>
-    <a href="notification.html"><span>🔔</span> Notifications</a>
+  <a href="dashboard.html"><span>🏠</span> <span>Dashboard</span></a>
+  <a href="profile.html"><span>👤</span> <span>Profile</span></a>
+  <a href="predict.html"><span>📝</span> <span>Make Prediction</span></a>
+  <a href="history.html"><span>📜</span> <span>Cycle History</span></a>
+  <a href="Tips & Guidelines.html"><span>💡</span> <span>Tips & Guides</span></a>
+  <a href="settings.html"><span>⚙️</span> <span>Settings</span></a>
+  <a href="conceptionstatus.html"><span>📊</span> <span>Conception Stats</span></a>
 </div>
 
 <div class="navbar">
@@ -115,32 +157,32 @@ h1{ color:var(--teal); text-align:center; margin-bottom:25px; }
 
   <div class="tips-grid">
     <div class="tip-card">
-      <h3>Track Your Cycle</h3>
+      <h3>📅 Track Your Cycle</h3>
       <p>Use a calendar to track your period, fertile window, and ovulation. This helps predict your most fertile days accurately.</p>
     </div>
 
     <div class="tip-card">
-      <h3>Maintain a Healthy BMI</h3>
+      <h3>⚖️ Maintain a Healthy BMI</h3>
       <p>A balanced weight improves hormonal balance and fertility. Consult your doctor for a healthy BMI range.</p>
     </div>
 
     <div class="tip-card">
-      <h3>Balanced Diet</h3>
+      <h3>🥗 Balanced Diet</h3>
       <p>Eat a diet rich in fruits, vegetables, whole grains, and lean proteins. Adequate vitamins and minerals support reproductive health.</p>
     </div>
 
     <div class="tip-card">
-      <h3>Regular Exercise</h3>
+      <h3>🏃‍♀️ Regular Exercise</h3>
       <p>Moderate physical activity supports fertility. Avoid excessive strenuous workouts which may disrupt your cycle.</p>
     </div>
 
     <div class="tip-card">
-      <h3>Reduce Stress</h3>
+      <h3>🧘 Reduce Stress</h3>
       <p>High stress can impact ovulation. Practice relaxation techniques like meditation, yoga, or deep breathing exercises.</p>
     </div>
 
     <div class="tip-card">
-      <h3>Monitor Hormones</h3>
+      <h3>🔬 Monitor Hormones</h3>
       <p>Check hormone levels such as LH, FSH, estrogen, and progesterone as recommended by your doctor for optimal fertility guidance.</p>
     </div>
   </div>

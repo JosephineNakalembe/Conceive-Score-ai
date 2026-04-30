@@ -5,113 +5,239 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Conceive Score - History</title>
 <style>
-body { font-family: Arial, sans-serif; margin:0; background:#f0f4f8; display:flex; min-height:100vh; }
+:root{
+  --teal:#2b7a78;
+  --teal-dark:#20575a;
+  --pink:#ff6b81;
+  --plum:#8e6b8f;
+  --plum-light:#b28cb3;
+  --bg:#faf5fc;
+  --white:#ffffff;
+}
+body{
+  font-family:'Montserrat', Arial, sans-serif;
+  margin:0;
+  background: linear-gradient(145deg, #f7f0fa 0%, #f2eaf5 100%);
+  display:flex;
+  min-height:100vh;
+}
 
-/* Sidebar */
-.sidebar { height: 100vh; width:220px; background:#2b7a78; color:white; display:flex; flex-direction:column; padding-top:20px; position:fixed; }
-.sidebar h2 { text-align:center; margin-bottom:20px; font-size:20px; }
-.sidebar p { text-align:center; margin-bottom:20px; }
-.sidebar a { padding:12px 20px; text-decoration:none; color:white; display:block; margin:5px 0; border-radius:5px; }
-.sidebar a:hover { background:#20575a; }
+/* Sidebar - teal to plum gradient */
+.sidebar{
+  height:100vh;
+  width:220px;
+  background: linear-gradient(180deg, var(--teal) 0%, var(--plum) 100%);
+  color:white;
+  display:flex;
+  flex-direction:column;
+  padding-top:20px;
+  position:fixed;
+  border-right: 2px solid var(--plum-light);
+}
+.sidebar h2{
+  text-align:center;
+  margin-bottom:10px;
+  font-size:20px;
+  font-weight:800;
+  background: linear-gradient(135deg, #fff, var(--pink));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color:transparent;
+}
+.sidebar p{ text-align:center; margin-bottom:20px; font-weight:500; }
+.sidebar a{
+  padding:12px 20px;
+  text-decoration:none;
+  color:white;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin:5px 10px;
+  border-radius:30px;
+  font-weight:500;
+  transition:0.2s;
+}
+.sidebar a:hover{ background:rgba(255,255,255,0.2); transform:translateX(5px); }
 
-/* Top navbar */
-.navbar { position:fixed; top:0; left:220px; right:0; height:60px; background:#2b7a78; display:flex; justify-content:flex-end; align-items:center; padding:0 20px; color:white; box-shadow:0 2px 5px rgba(0,0,0,0.2); z-index:100; }
-.navbar button { margin-left:15px; padding:8px 14px; background:#20575a; color:white; border:none; border-radius:5px; cursor:pointer; }
-.navbar button:hover { background:#18625f; }
+/* Top navbar - teal/plum gradient */
+.navbar{
+  position:fixed;
+  top:0; left:220px; right:0;
+  height:64px;
+  background: linear-gradient(135deg, var(--teal), var(--plum));
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  padding:0 25px;
+  color:white;
+  box-shadow:0 4px 12px rgba(0,0,0,0.1);
+  z-index:100;
+}
+#welcomeMessage{ margin-right:auto; font-weight:700; font-size:16px; }
+.navbar button{
+  margin-left:15px;
+  padding:8px 18px;
+  background: rgba(255,255,255,0.2);
+  color:white;
+  border:none;
+  border-radius:40px;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.2s;
+}
+.navbar button:hover{ background: rgba(255,255,255,0.35); transform:translateY(-2px); }
 
 /* Main content */
-.main-content { margin-left:220px; padding:20px; flex:1; margin-top:70px; }
-table { width:100%; border-collapse:collapse; background:white; border-radius:10px; overflow:hidden; box-shadow:0 2px 10px rgba(0,0,0,0.1); }
-th, td { padding:12px; border-bottom:1px solid #ccc; text-align:center; }
-th { background:#2b7a78; color:white; }
+.main-content{
+  margin-left:220px;
+  padding:22px;
+  flex:1;
+  margin-top:80px;
+}
+h1{
+  color: var(--plum);
+  text-align:center;
+  margin-bottom:25px;
+  font-weight:800;
+}
+table{
+  width:100%;
+  border-collapse:collapse;
+  background:rgba(255,255,255,0.95);
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+th, td{
+  padding:14px;
+  border-bottom:1px solid #e0d4e5;
+  text-align:center;
+}
+th{
+  background: linear-gradient(135deg, var(--teal), var(--plum));
+  color:white;
+  font-weight:700;
+}
+tr:hover td{
+  background: #f9f0fc;
+}
 </style>
 </head>
 <body>
 
+<!-- SIDEBAR -->
 <div class="sidebar">
-  <h2>Conceive Score</h2>
+  <h2>✨ Conceive Score ✨</h2>
   <p id="usernameDisplay">Guest</p>
- <a href="dashboard.html"><span>🏠</span> Dashboard</a>
- <a href="profile.html"><span>👤</span> Profile</a>
-    <a href="predict.html"><span>📝</span> Make Prediction</a>
-    <a href="history.html"><span>📜</span> Cycle History</a>
-    <a href="Tips & Guidelines.html"><span>💡</span> Tips & Guides</a>
-    <a href="settings.html"><span>⚙️</span> Settings</a>
-    <a href="coceptionstatus.html"><span>📊</span> Conception Stats</a>
-    <a href="notification.html"><span>🔔</span> Notifications</a>
+  <a href="dashboard.html"><span>🏠</span> <span>Dashboard</span></a>
+  <a href="profile.html"><span>👤</span> <span>Profile</span></a>
+  <a href="predict.html"><span>📝</span> <span>Make Prediction</span></a>
+  <a href="history.html"><span>📜</span> <span>Cycle History</span></a>
+  <a href="Tips & Guidelines.html"><span>💡</span> <span>Tips & Guides</span></a>
+  <a href="settings.html"><span>⚙️</span> <span>Settings</span></a>
+  <a href="conceptionstatus.html"><span>📊</span> <span>Conception Stats</span></a>
 </div>
 
 <div class="navbar">
   <span id="welcomeMessage">Welcome to Conceive Score</span>
-  <button onclick="window.location.href='dashboard.html'">Dashboard</button>
-  <button onclick="window.location.href='predict.html'">Predict</button>
-  <button onclick="window.location.href='history.html'">History</button>
+  <button onclick="window.location.href='dashboard.html'">🏠 Dashboard</button>
+  <button onclick="window.location.href='predict.html'">📝 Predict</button>
+  <button onclick="window.location.href='history.html'">📜 History</button>
 </div>
 
 <div class="main-content">
-  <h1>Prediction History</h1>
-  <table>
-    <thead>
-      <tr>
-        <th>Cycle #</th>
-        <th>Age</th>
-        <th>BMI</th>
-        <th>Prediction (%)</th>
-        <th>Date</th>
-      </tr>
-    </thead>
-    <tbody id="historyTable">
-      <tr><td colspan="5">No history found.</td></tr>
-    </tbody>
-  </table>
+  <h1>📋 Prediction History</h1>
+  <div style="overflow-x:auto;">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Progesterone (ng/mL)</th>
+          <th>LH (mIU/mL)</th>
+          <th>Prediction (%)</th>
+          <th>Date & Time</th>
+        </tr>
+      </thead>
+      <tbody id="historyTable">
+        <tr><td colspan="5">Loading history...</td></tr>
+      </tbody>
+    </table>
+  </div>
 </div>
 
 <script>
-// Display username
-const name = localStorage.getItem('patient_name') || 'Guest';
-document.getElementById('usernameDisplay').textContent = name;
-document.getElementById('welcomeMessage').textContent = `Welcome ${name} to Conceive Score`;
+// Display user name
+const userName = localStorage.getItem('patient_name') || 'Guest';
+document.getElementById('usernameDisplay').textContent = userName;
+document.getElementById('welcomeMessage').textContent = `✨ Welcome ${userName} ✨`;
 
-// Populate history table
+// Get stored prediction history
 const history = JSON.parse(localStorage.getItem('prediction_history') || '[]');
 const tableBody = document.getElementById('historyTable');
-tableBody.innerHTML = ''; // Clear placeholder row
+tableBody.innerHTML = '';
 
-if(history.length === 0){
+if (history.length === 0) {
   const row = document.createElement('tr');
   const cell = document.createElement('td');
   cell.colSpan = 5;
-  cell.textContent = 'No history found.';
+  cell.textContent = '📭 No predictions made yet. Click "Predict" to start.';
+  cell.style.padding = '30px';
+  cell.style.fontWeight = '500';
   row.appendChild(cell);
   tableBody.appendChild(row);
 } else {
-  history.forEach((item, index) => {
+  // Show most recent first
+  [...history].reverse().forEach((item, idx) => {
     const row = document.createElement('tr');
-
+    
+    // Cycle number (incremental)
     const cycleCell = document.createElement('td');
-    cycleCell.textContent = index + 1;
+    cycleCell.textContent = history.length - idx;
     row.appendChild(cycleCell);
-
-    const ageCell = document.createElement('td');
-    ageCell.textContent = item.AGE || '-';
-    row.appendChild(ageCell);
-
-    const bmiCell = document.createElement('td');
-    bmiCell.textContent = item.BMI || '-';
-    row.appendChild(bmiCell);
-
-    const predictionCell = document.createElement('td');
-    predictionCell.textContent = item.probability ? (item.probability*100).toFixed(2)+'%' : '-';
-    row.appendChild(predictionCell);
-
+    
+    // Progesterone: from input.Progesterone
+    const progCell = document.createElement('td');
+    let progValue = '-';
+    if (item.input && item.input.Progesterone !== undefined) {
+      progValue = item.input.Progesterone;
+    } else if (item.Progesterone !== undefined) {
+      progValue = item.Progesterone;
+    }
+    progCell.textContent = progValue;
+    row.appendChild(progCell);
+    
+    // LH: from input.LH
+    const lhCell = document.createElement('td');
+    let lhValue = '-';
+    if (item.input && item.input.LH !== undefined) {
+      lhValue = item.input.LH;
+    } else if (item.LH !== undefined) {
+      lhValue = item.LH;
+    }
+    lhCell.textContent = lhValue;
+    row.appendChild(lhCell);
+    
+    // Prediction percentage
+    const predCell = document.createElement('td');
+    let percent = '-';
+    if (item.probability !== undefined && item.probability !== null) {
+      percent = (item.probability * 100).toFixed(1) + '%';
+    } else if (item.prediction !== undefined) {
+      percent = (item.prediction * 100).toFixed(1) + '%';
+    }
+    predCell.textContent = percent;
+    predCell.style.fontWeight = 'bold';
+    predCell.style.color = 'var(--plum)';
+    row.appendChild(predCell);
+    
+    // Date
     const dateCell = document.createElement('td');
-    dateCell.textContent = item.date || '-';
+    dateCell.textContent = item.date || (item.timestamp ? new Date(item.timestamp).toLocaleString() : '-');
     row.appendChild(dateCell);
-
+    
     tableBody.appendChild(row);
   });
 }
 </script>
-
 </body>
 </html>
